@@ -11,6 +11,7 @@ weight: 30
 | AWS | [Click to Deploy](https://deploystack.io/deploy/kovah-linkace?provider=aws&language=cfn) |
 | DigitalOcean | [Click to Deploy](https://deploystack.io/deploy/kovah-linkace?provider=do&language=dop) |
 | Render | [Click to Deploy](https://deploystack.io/deploy/kovah-linkace?provider=rnd&language=rnd) |
+| Weeny Cloud | [Click to Deploy](https://weeny.cloud/deploy/linkace) |
 
 
 ### Follow the post-installation steps
