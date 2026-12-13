@@ -2,6 +2,19 @@
 title: LinkAce v2 Changelog
 ---
 
+## 2.6.5
+
+_Released at 2026-12-13_
+
+### Security fixes
+
+- System API tokens now also respect their granted abilities in the bulk edit and bulk delete endpoints and in the tag and list search.
+- Fixed an information disclosure issue where tag and list pages showed private tags of other users on links. Guest pages no longer show internal tags either.
+- If SSO is enabled and `REGULAR_LOGIN_DISABLED` is set to `true`, LinkAce now refuses password logins and password resets. Before, the login form was only hidden. If your SSO provider is unavailable, set `REGULAR_LOGIN_DISABLED=false` to use password logins again.
+- Fixed a cross-site scripting issue in the warning about possible duplicates after adding a link. All notification messages are now escaped.
+- The invitation token is now only accepted as text during registration, which prevents a bypass of the token check on MySQL and MariaDB.
+- Changing or resetting your password now also ends other sessions for the Atom feeds and the bookmarklet.
+
 ## 2.6.4
 
 _Released at 2026-11-21_
