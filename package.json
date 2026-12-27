@@ -18,7 +18,7 @@
     "build-with-search": "npm run production && hugo --cleanDestinationDir && npm run algolia"
   },
   "dependencies": {
-    "algoliasearch": "5.67.0",
+    "algoliasearch": "5.68.0",
     "instantsearch.js": "4.124.0"
   },
   "devDependencies": {
@@ -26,6 +26,6 @@
     "@tailwindcss/typography": "0.5.20",
     "@tailwindcss/vite": "4.3.5",
     "tailwindcss": "4.3.5",
-    "vite": "8.4.2"
+    "vite": "8.4.4"
   }
 }
