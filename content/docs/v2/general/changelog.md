@@ -2,6 +2,56 @@
 title: LinkAce v2 Changelog
 ---
 
+{{< alert type="info" >}}
+**LinkAce is temporarily entering a maintenance-only phase.** There will be no new features or enhancements in the near future.
+{{</ alert >}}
+
+## 2.7.0
+
+_Released at 2026-12-28_
+
+{{< alert type="warning" >}}
+**Check the requirements before you upgrade.** LinkAce now needs PHP 8.3 or newer, and there are no Docker images for ARM v7 (32-bit ARM) anymore. If you use the Helm chart, read the [upgrade notes for chart version 1.2.0](https://github.com/Kovah/LinkAce/blob/2.x/deploy/README.md#upgrading-to-chart-version-120) first.
+{{</ alert >}}
+
+### Changed requirements
+
+- **Support for PHP 8.2 was dropped. LinkAce only supports PHP 8.3 to 8.6.**
+- **Docker images are only available for AMD64 and ARM64. Support for ARM v7 was dropped.**
+
+### Changes for SSO users
+
+- If SSO is enabled, users can no longer change their own email address. Administrators can still change it in the user management.
+- The first time an existing account is connected to an SSO provider, its password, two-factor authentication and API tokens are removed and all other sessions end. Affected users see a message and have to create new API tokens if they need them.
+
+{{< alert type="warning" >}}
+**Using SSO, or planning to enable it?** Check the audit log for email address changes you do not recognize. Before this version, users could set an address that belongs to somebody else and wait for that person's first SSO login. Addresses that were changed earlier are not reset.
+{{</ alert >}}
+
+### Security fixes
+
+- Fixed an account hijacking issue where the first SSO login of a user could be connected to another user's account that had claimed the same email address. See the changes for SSO users above.
+- Fixed a cross-site scripting issue in the simple link list, where a prepared link URL could run scripts.
+- Database settings entered during the setup are now escaped, which prevents that the `APP_KEY` can be sent to a foreign database server.
+- Once an admin account exists, all remaining setup steps except the final page are closed.
+- The history of links, lists and tags is now only visible to their owner, as it could contain values from a time when the entry was private.
+- The link edit form no longer shows private lists and tags of other users.
+- System API tokens now only receive the lists and tags of links if they have the `lists.read` and `tags.read` abilities. Integrations without these abilities no longer get the `lists` and `tags` fields.
+- Blocked users can no longer open the bookmarklet with an existing session.
+- Thumbnail URLs can no longer add custom CSS to link pages.
+- The import queue page now only processes the import jobs of the current user.
+
+### Bug fixes and other improvements
+
+- New tags and lists are now kept if the link form fails validation by @jayhemnani9910 ({{<issuelink 938>}})
+- HTML entities in URLs, titles and tags are now decoded when importing bookmarks by @jayhemnani9910 ({{<issuelink 1199>}})
+- Guests can now see the full link description in the detailed view by @aaqilmohamedkt ({{<issuelink 989>}})
+- Helm chart: Values containing an equals sign, such as the `APP_KEY`, are no longer lost. ({{<issuelink 1201>}})
+- Helm chart: Backups are now always stored on the backup volume. ({{<issuelink 1202>}})
+- Fixed mixed up translations for backup notifications in the Docker image.
+- The Docker base image now uses PHP 8.5.14.
+- LinkAce now uses Laravel 13, and all other dependencies were updated.
+
 ## 2.6.5
 
 _Released at 2026-12-13_

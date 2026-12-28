@@ -45,9 +45,13 @@ provider has its own configuration which must be added to the .env file and prop
 While a user tries to login with any SSO provider, this is how the user account is handled:
 
 - Accounts are matched on the internal ID that the provider issues for the user, not on the email address. If an account with that ID exists, the user is logged in and the user name plus the authentication token (if applicable) are updated.
-- If no account carries that ID, but an account with the same email address exists and has no SSO details yet, that account is connected to the SSO provider and the internal ID is stored. This is the migration path for users who already have a password account on your instance.
+- If no account carries that ID, but an account with the same email address exists and has no SSO details yet, that account is connected to the SSO provider and the internal ID is stored. This is the migration path for users who already have a password account on your instance. For security reasons, the previous password, two-factor authentication and API tokens of the account are removed and all other sessions end. The user sees a message and has to create new API tokens if they need them.
 - If an account with the same email address exists and is already connected to a different identity of the same provider, the login is rejected. The same applies when the account is connected to a different provider.
 - If no user with the same email address exists, a new user is registered and the user is automatically logged in.
+
+Users cannot change their own email address while SSO is enabled, because existing accounts are connected by email address. Administrators can still change it in the user management.
+
+Before you enable SSO on an existing instance, check the audit log for email address changes you do not recognize. Without SSO, users can set any unused email address without confirming it.
 
 ### Email address verification
 
