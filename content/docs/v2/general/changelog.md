@@ -3,7 +3,7 @@ title: LinkAce v2 Changelog
 ---
 
 {{< alert type="info" >}}
-**LinkAce is temporarily entering a maintenance-only phase.** There will be no new features or enhancements in the near future.
+**LinkAce is temporarily entering a maintenance-only phase.** There will be no new features or enhancements in the near future. Read more: https://github.com/Kovah/LinkAce/discussions/1224
 {{</ alert >}}
 
 ## 2.7.0
